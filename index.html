@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrueAisle — Wedding Floral Budget &amp; Florist Matcher</title>
+<meta name="claude:search" content="An editorial, minimalist wedding planning tool. Enter guest count and a floral budget, tick the arrangements you want, get a realistic scope check, then browse six sample florists filtered by budget and preview a pre-qualified inquiry brief. Similar to a wedding budget calculator or florist directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--surf:#fbf9f4;--ink:#2a2a28;--mut:#6d6a63;--sage:#8d9c86;--sage-d:#56684f;--sage-t:#e4e9de;--line:#ddd5c6;--warn:#a8742f;--warn-t:#f3e8d4;--bad:#9a4a3c;--bad-t:#f1dfd9;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1d1b;--surf:#252623;--ink:#efeadf;--mut:#a7a398;--sage:#92a48a;--sage-d:#b3c6aa;--sage-t:#2c342a;--line:#3a3b37;--warn:#d9a95e;--warn-t:#3a3022;--bad:#e0897a;--bad-t:#3c2723}}
+:root[data-theme="dark"]{--bg:#1c1d1b;--surf:#252623;--ink:#efeadf;--mut:#a7a398;--sage:#92a48a;--sage-d:#b3c6aa;--sage-t:#2c342a;--line:#3a3b37;--warn:#d9a95e;--warn-t:#3a3022;--bad:#e0897a;--bad-t:#3c2723}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(38px,8vw,60px);line-height:1.02}
+h2{font-size:clamp(28px,5vw,36px)}
+h3{font-size:24px}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+.lede{color:var(--mut);max-width:560px;margin:14px 0 0;font-size:16px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:22px}
+.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;font-family:var(--serif);font-size:20px;font-style:italic}
+.steps{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.steps button{flex:1 1 0;min-width:96px;text-align:left;background:none;border:0;border-top:2px solid var(--line);padding:10px 0 0;color:var(--mut);font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+.steps button b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:0;color:inherit}
+.steps button.on{border-color:var(--sage-d);color:var(--ink)}
+.steps button.done{border-color:var(--sage)}
+section.view{display:none}section.view.on{display:block}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:22px}
+.grid2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+label.f{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:6px}
+input[type=number],input[type=date],select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:11px 12px;font:inherit;font-size:16px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--sage-d);outline-offset:2px}
+.big{font-family:var(--serif);font-size:44px;line-height:1;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--sage-d);margin:12px 0 2px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.items{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:3px;cursor:pointer;background:var(--bg);transition:.15s}
+.item input{accent-color:var(--sage-d);width:18px;height:18px;margin-top:2px;flex:none}
+.item.on{border-color:var(--sage-d);background:var(--sage-t)}
+.item b{display:block;font-weight:600}.item small{color:var(--mut);display:block;line-height:1.4}
+.item em{font-style:normal;font-family:var(--serif);font-size:19px;margin-left:auto;white-space:nowrap}
+.banner{margin-top:18px;border-radius:4px;padding:20px;border-left:4px solid var(--sage-d);background:var(--sage-t)}
+.banner.warn{border-color:var(--warn);background:var(--warn-t)}.banner.bad{border-color:var(--bad);background:var(--bad-t)}.banner.none{border-color:var(--line);background:var(--surf)}
+.banner h3{margin:2px 0 6px}.banner p{margin:0 0 8px}
+.banner ul{margin:8px 0 0;padding-left:18px;color:var(--mut)}.banner li{margin:3px 0}
+.rows{margin-top:16px;font-size:14px}
+.rows div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rows div:last-child{border:0;font-weight:600}
+.row-end{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:2px;padding:12px 22px;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--ink)}
+.flo{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:18px}
+.fc{background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.fc.off{opacity:.55}
+.fc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:3px 10px;border:1px solid var(--line);border-radius:20px;color:var(--mut)}
+.chip{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--sage-t);color:var(--sage-d);font-weight:600;white-space:nowrap}
+.chip.warn{background:var(--warn-t);color:var(--warn)}.chip.bad{background:var(--bad-t);color:var(--bad)}
+.stat{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}
+.stat b{color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:500;text-align:right}
+.sl{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:center;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:2px;padding:10px;font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;cursor:pointer}
+.sl[aria-pressed=true]{background:var(--sage-d);border-color:var(--sage-d);color:var(--surf)}
+.sl:disabled{opacity:.5;cursor:not-allowed}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--mut);font-size:14px}
+.tools label{cursor:pointer;display:flex;gap:8px;align-items:center}.tools input{accent-color:var(--sage-d)}
+.ov{position:fixed;inset:0;background:rgba(20,20,18,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--bg);z-index:21;transform:translateX(102%);transition:transform .3s ease;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(32px + env(safe-area-inset-bottom,0px));border-left:1px solid var(--line)}
+.dr.on{transform:none}
+.dr .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.x{background:none;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
+.kv{margin-top:20px;border-top:1px solid var(--line)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv span:first-child{color:var(--mut)}.kv span:last-child{text-align:right}
+.msg{font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.45;border-left:2px solid var(--sage);padding-left:16px;margin:20px 0}
+.sent{text-align:center;padding:40px 10px}
+.mood{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:120px;border-radius:3px;overflow:hidden}
+.mood span:first-child{grid-row:1/3}
+.sw{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:6px}.sw i{flex:1}
+.why{margin:0;font-size:13px;color:var(--mut);line-height:1.45}
+@media (max-width:640px){.grid2,.items,.flo{grid-template-columns:1fr}.card{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span>TrueAisle</span><span class="eyebrow">Floral planner</span></div>
+  <div class="eyebrow">Wedding florals, honestly priced</div>
+  <h1>Know what your flowers will really cost.</h1>
+  <p class="lede">Size your scope against your budget, meet florists who work at your level, and send a brief they can answer in one reply.</p>
+  <nav class="steps" aria-label="Steps">
+    <button id="n1" onclick="go(1)"><span>Step 1</span><b>Scope &amp; budget</b></button>
+    <button id="n2" onclick="go(2)"><span>Step 2</span><b>Florist matches</b></button>
+    <button id="n3" onclick="openDrawer()"><span>Step 3</span><b>Inquiry preview</b></button>
+  </nav>
+</header>
+
+<section class="view on" id="v1">
+  <div class="card">
+    <div class="grid2">
+      <div><label class="f" for="guests">Guest count</label><input id="guests" type="number" min="10" max="500" value="120"></div>
+      <div><label class="f" for="date">Wedding date</label><input id="date" type="date" value="2027-09-18"></div>
+      <div style="grid-column:1/-1"><label class="f" for="market">City / region</label><select id="market"><option value="mid">Mid-size city (average market)</option><option value="small">Smaller town / rural</option><option value="toronto" selected>Toronto / GTA</option><option value="nyc">New York City / Tri-state</option><option value="la">Los Angeles / SF Bay Area</option><option value="metro">Major metro (Chicago, Boston, DC, Seattle)</option></select><div id="mnote" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div>
+    </div>
+    <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">
+      <label class="f" for="b1" style="margin:0">Target floral budget</label><div class="big" id="bv1">$7,500</div>
+    </div>
+    <input id="b1" type="range" min="2000" max="20000" step="250" value="7500" aria-label="Floral budget">
+    <div class="ticks"><span>$2,000</span><span>$20,000</span></div>
+  </div>
+  <h3 style="margin:30px 0 4px">What would you like?</h3>
+  <p style="color:var(--mut);margin:0">Estimates scale with your guest count (about 8 guests per table).</p>
+  <div class="items" id="items"></div>
+  <div class="banner none" id="banner" role="status" aria-live="polite"></div>
+  <div class="card" style="margin-top:18px"><div class="eyebrow">Estimated breakdown</div><div class="rows" id="rows"></div></div>
+  <div class="row-end"><span style="color:var(--mut);font-size:13px">Estimates are directional, not quotes.</span><button class="btn" onclick="go(2)">See florist matches →</button></div>
+</section>
+
+<section class="view" id="v2">
+  <div class="eyebrow">Curated for you</div>
+  <h2 style="margin-top:4px">Studios that work at your budget</h2>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><label class="f" for="b2" style="margin:0">Floral budget</label><div class="big" id="bv2" style="font-size:34px">$7,500</div></div>
+    <input id="b2" type="range" min="2000" max="20000" step="250" value="7500" aria-label="Floral budget">
+    <div style="display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap"><label class="f" for="market2" style="margin:0">City / region</label><select id="market2" style="width:auto;flex:1;min-width:200px"></select></div><div id="fctx" style="font-size:12px;color:var(--mut);margin-top:6px"></div>
+  </div>
+  <div class="tools"><span id="count"></span><label><input type="checkbox" id="showall"> Show studios above my budget</label></div>
+  <div class="flo" id="flo"></div>
+  <div class="row-end"><span style="color:var(--mut);font-size:13px" id="slc"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="shareBtn" onclick="shareCopy()">Copy shareable summary</button><button class="btn" id="toBrief" onclick="openDrawer()">Preview inquiry →</button></span><textarea id="sbox" readonly hidden rows="9" aria-label="Shareable summary" style="width:100%;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:12px;font:13px/1.5 var(--sans)"></textarea></div>
+</section>
+</div>
+
+<div class="ov" id="ov" onclick="closeDrawer()"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Inquiry preview" aria-hidden="true"><div id="drc"></div></aside>
+
+<script>
+const $=s=>document.querySelector(s);
+const S={market:'toronto',guests:120,budget:7500,date:'2027-09-18',items:{bridal:1,arch:1,centers:1,candles:0,strike:0},short:new Set(),all:false,sent:false};
+const tbl=()=>Math.max(1,Math.ceil((S.guests||0)/8));
+const ITEMS=[
+ {k:'bridal',n:'Bridal party',d:'Bouquets, boutonnieres, corsages',c:()=>800},
+ {k:'arch',n:'Ceremony arch',d:'Installation with blooms & greenery',c:()=>1400},
+ {k:'centers',n:'Lush reception centerpieces',d:()=>tbl()+' tables · full, layered arrangements',c:()=>tbl()*180},
+ {k:'candles',n:'Candles',d:()=>'Tapers & votives styled for '+tbl()+' tables',c:()=>tbl()*55+200},
+ {k:'strike',n:'Strike / teardown',d:'Same-night breakdown & rental return',c:()=>450}
+];
+const FL=[
+ {n:'Wild Thistle Co.',tags:['Foraged','Meadow','Loose & airy'],lo:2200,hi:4000,min:1800},
+ {n:'Fernhall Botanicals',tags:['Garden-wild','Romantic','Seasonal'],lo:3000,hi:5500,min:2500},
+ {n:'Salt & Sage Floral',tags:['Coastal','Organic','Neutral palette'],lo:4500,hi:7000,min:3500},
+ {n:'Maison Opaline',tags:['Lush','Classic','Garden roses'],lo:6500,hi:11000,min:5000},
+ {n:'Atelier Marlowe',tags:['Editorial','Sculptural','Monochrome'],lo:9000,hi:15000,min:7500},
+ {n:'Gilded Stem Studio',tags:['Grand scale','Luxe','Candlelit'],lo:14000,hi:24000,min:12000}
+];
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const MK={mid:{n:'a mid-size city',m:1},small:{n:'a smaller town',m:.85},toronto:{n:'Toronto / GTA',m:1.2},nyc:{n:'New York City / Tri-state',m:1.35},la:{n:'Los Angeles / SF Bay Area',m:1.25},metro:{n:'a major metro',m:1.15}};
+ITEMS.forEach(i=>{const f=i.c;i.c=()=>f()*MK[S.market].m});
+const rd=n=>Math.round(n/100)*100;
+const FX=()=>FL.map(f=>({...f,lo:rd(f.lo*MK[S.market].m),hi:rd(f.hi*MK[S.market].m),min:rd(f.min*MK[S.market].m)}));
+const PAL={'Wild Thistle Co.':['#b9a3c9','#e8d9a8','#9fb28a','#f1ece0'],'Fernhall Botanicals':['#d9a5a0','#a8b48f','#efe3cf','#7d8f6a'],'Salt & Sage Floral':['#b7c4bb','#e9e2d3','#8fa39a','#d8cbb6'],'Maison Opaline':['#e6b8b8','#f3e1d8','#c88b93','#8a9a7c'],'Atelier Marlowe':['#2b2b2a','#e9e4da','#8a8780','#c9c3b6'],'Gilded Stem Studio':['#b8893b','#5a1f2b','#e8d5a3','#2a2420']};
+function mood(n){const p=PAL[n];const g=(a,b,x,y)=>`radial-gradient(circle at ${x}% ${y}%,${a} 0,${b} 75%)`;return `<div aria-hidden="true"><div class="mood"><span style="background:${g(p[0],p[1],35,40)}"></span><span style="background:${g(p[2],p[3],60,30)}"></span><span style="background:${g(p[1],p[2],40,65)}"></span></div><div class="sw">${p.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`}
+function calc(){const sel=ITEMS.filter(i=>S.items[i.k]);const sub=sel.reduce((a,i)=>a+i.c(),0);const fee=sub*.15;const need=sub+fee;return{sel,sub,fee,need,ratio:need?S.budget/need:0}}
+function tier(){
+ const c=calc();
+ if(!c.sel.length)return{k:'none',cls:'none',lab:'No scope selected',title:'Choose your pieces',body:'Tick what you’d like and we’ll check it against your budget.',tips:[]};
+ const gap=c.need-S.budget,tips=[];
+ if(S.items.arch&&S.items.centers)tips.push('Move ceremony arrangements to the reception so one set of flowers works twice.');
+ if(S.items.centers)tips.push('Mix a few statement centerpieces with bud vases to reduce stem count.');
+ if(S.items.candles)tips.push('Let candles carry the glow and use fewer blooms per table.');
+ if(S.items.strike)tips.push('Ask your venue or a friend crew to handle teardown and skip the labor fee.');
+ tips.push('Prioritize what guests see first: the bridal bouquet and the ceremony.');
+ const t=tips.slice(0,3);
+ if(c.ratio>=1.25)return{k:'gen',cls:'',lab:'Comfortably aligned',title:'Generous — room to spare',body:'Your budget covers this scope with about '+fmt(-gap)+' of breathing room. That’s enough to upgrade to premium stems (peonies, garden roses) or add an extra installation.',tips:[]};
+ if(c.ratio>=1)return{k:'ok',cls:'',lab:'Aligned',title:'Well aligned',body:'Your scope (about '+fmt(c.need)+' with delivery, setup &amp; tax) fits your budget. Hold roughly 10% back for seasonal price swings.',tips:[]};
+ if(c.ratio>=.8)return{k:'tight',cls:'warn',lab:'Tight, trade-offs likely',title:'Tight, but workable',body:'You’re about '+fmt(gap)+' under the estimated '+fmt(c.need)+'. Expect to simplify somewhere:',tips:t};
+ return{k:'stretch',cls:'bad',lab:'Stretch — scope needs trimming',title:'A real stretch',body:'This scope runs about '+fmt(gap)+' above your budget ('+fmt(c.need)+' estimated). To stay at '+fmt(S.budget)+', plan to cut or scale back:',tips:t};
+}
+function renderCalc(){const pc=Math.round((MK[S.market].m-1)*100);$('#mnote').textContent=pc?(pc>0?'+':'−')+Math.abs(pc)+'% vs. an average market. Estimates are adjusted for '+MK[S.market].n+'.':'Baseline pricing for an average market.';
+ $('#items').innerHTML=ITEMS.map(i=>`<label class="item ${S.items[i.k]?'on':''}"><input type="checkbox" data-k="${i.k}" ${S.items[i.k]?'checked':''}><span><b>${i.n}</b><small>${typeof i.d==='function'?i.d():i.d}</small></span><em>${fmt(i.c())}</em></label>`).join('');
+ const t=tier(),c=calc();
+ $('#banner').className='banner '+t.cls;
+ $('#banner').innerHTML=`<div class="eyebrow">Realistic scope check</div><h3>${t.title}</h3><p>${t.body}</p>${t.tips.length?'<ul>'+t.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}`;
+ $('#rows').innerHTML=c.sel.length?c.sel.map(i=>`<div><span>${i.n}</span><span>${fmt(i.c())}</span></div>`).join('')+`<div><span>Delivery, setup &amp; tax (est. 15%)</span><span>${fmt(c.fee)}</span></div><div><span>Estimated total</span><span>${fmt(c.need)}</span></div>`:'<div><span>Nothing selected yet</span><span>—</span></div>';
+}
+function fit(f){const r=fmt(f.lo)+'–'+fmt(f.hi).slice(1);return S.budget<f.lo?['Lean fit','warn','Meets their '+fmt(f.min)+' minimum, though most couples spend '+r+'.']:S.budget<=f.hi?['In typical range','','Right where most of their couples land ('+r+').']:['Above typical spend','','Above their usual '+r+', so there is room for upgrades or extras.']}
+function renderFlo(){$('#fctx').textContent='Studio ranges and minimums are adjusted for '+MK[S.market].n+'.';
+ const F=FX(),ok=F.filter(f=>f.min<=S.budget),list=S.all?F:ok;
+ $('#count').textContent=ok.length+' of 6 studios work at '+fmt(S.budget);
+ $('#flo').innerHTML=list.length?list.map(f=>{const off=f.min>S.budget,[fl,fc,note]=fit(f),on=S.short.has(f.n);
+  return `<article class="fc ${off?'off':''}">${mood(f.n)}<div class="top"><h3>${f.n}</h3>${off?'<span class="chip bad">Over budget</span>':`<span class="chip ${fc}" title="${note}">${fl}</span>`}</div>
+  <div class="tags">${f.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>
+  <p class="why">${off?'Their minimum is '+fmt(f.min-S.budget)+' above your budget.':note}</p><div class="stat"><span>Real average client spend</span><b>${fmt(f.lo)}–${fmt(f.hi).slice(1)} <small style="font-family:var(--sans);font-size:11px;color:var(--mut);font-weight:400">all-in</small></b></div>
+  <div class="stat" style="border:0;padding:0"><span>Hard minimum spend</span><b>${fmt(f.min)}</b></div>
+  <button class="sl" data-s="${f.n}" aria-pressed="${on}" ${off?'disabled':''}>${on?'✓ Shortlisted':'+ Shortlist'}</button></article>`}).join(''):'<div class="card" style="grid-column:1/-1;text-align:center">No studios fit this budget yet — try raising it a little.</div>';
+ const n=[...S.short].filter(x=>{const f=F.find(y=>y.n===x);return f.min<=S.budget}).length;
+ $('#slc').textContent=n?n+' shortlisted':'Shortlist at least one studio';
+ $('#toBrief').disabled=!n;
+}
+function syncBudget(v,src){S.budget=+v;['#b1','#b2'].forEach(s=>{if(s!==src)$(s).value=v});$('#bv1').textContent=$('#bv2').textContent=fmt(v);S.sent=false;renderCalc();renderFlo()}
+function go(n){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('#v'+n).classList.add('on');mark(n);window.scrollTo({top:0,behavior:'smooth'})}
+function mark(n){[1,2,3].forEach(i=>{const b=$('#n'+i);b.className=i===n?'on':(i<n?'done':'')})}
+function briefData(){
+ const t=tier(),c=calc();
+ const d=S.date?new Date(S.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Date to be confirmed';
+ const rec=[...S.short].map(n=>FX().find(f=>f.n===n)).filter(f=>f.min<=S.budget);
+ return{t,c,d,rec};
+}
+function renderDrawer(){
+ const{t,c,d,rec}=briefData();
+ if(S.sent){$('#drc').innerHTML=`<div class="sent"><div style="font-size:42px">🌿</div><h2>Brief ready to send</h2><p style="color:var(--mut)">In the live product this goes to ${rec.length} studio${rec.length>1?'s':''}. This prototype doesn’t actually send anything.</p><button class="btn ghost" onclick="closeDrawer()">Back to matches</button></div>`;return}
+ const chipCls=t.cls==='bad'?'bad':t.cls==='warn'?'warn':'';
+ const scope=c.sel.map(i=>i.n.toLowerCase()).join(', ')||'scope to be discussed';
+ $('#drc').innerHTML=`<div class="hd"><div><div class="eyebrow">Smart inquiry</div><h2>Pre-qualified brief</h2><p style="color:var(--mut);margin:6px 0 0">What each shortlisted studio receives — no back-and-forth needed.</p></div><button class="x" onclick="closeDrawer()" aria-label="Close">✕</button></div>
+ <div class="kv"><div><span>Wedding date</span><span>${d}</span></div><div><span>Location</span><span>${MK[S.market].n}</span></div><div><span>Guest count</span><span>${S.guests||'—'} · ${tbl()} tables</span></div><div><span>Confirmed floral budget</span><span>${fmt(S.budget)}</span></div>
+ <div><span>Budget alignment</span><span><span class="chip ${chipCls}">${t.lab}</span></span></div>
+ <div><span>Estimated scope total</span><span>${c.sel.length?fmt(c.need):'—'}</span></div></div>
+ <div class="eyebrow" style="margin-top:22px">Selected scope</div>
+ <div class="rows">${c.sel.length?c.sel.map(i=>`<div><span>${i.n}</span><span>${fmt(i.c())}</span></div>`).join(''):'<div><span>No items selected</span><span></span></div>'}</div>
+ <div class="eyebrow" style="margin-top:22px">Sending to</div>
+ <div class="tags" style="margin-top:8px">${rec.length?rec.map(f=>'<span class="chip">'+f.n+'</span>').join(''):'<span style="color:var(--mut)">No studios shortlisted yet</span>'}</div>
+ <p class="msg">Hello — we’re planning a wedding on ${d} in ${MK[S.market].n} for ${S.guests||'—'} guests, with a confirmed floral budget of ${fmt(S.budget)}. We’d love ${scope}. Does this fit your availability and range?</p>
+ <button class="btn" style="width:100%" onclick="S.sent=true;renderDrawer()" ${rec.length&&c.sel.length?'':'disabled'}>Send to ${rec.length||0} studio${rec.length===1?'':'s'}</button>`;
+}
+let lastFocus;
+function openDrawer(){lastFocus=document.activeElement;S.sent=false;renderDrawer();$('#ov').classList.add('on');$('#dr').classList.add('on');$('#dr').setAttribute('aria-hidden','false');mark(3);setTimeout(()=>{const b=$('#dr button');b&&b.focus()},50)}
+function closeDrawer(){$('#ov').classList.remove('on');$('#dr').classList.remove('on');$('#dr').setAttribute('aria-hidden','true');mark($('#v2').classList.contains('on')?2:1);lastFocus&&lastFocus.focus&&lastFocus.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#dr').classList.contains('on'))closeDrawer()});
+$('#guests').addEventListener('input',e=>{S.guests=Math.max(0,Math.min(500,+e.target.value||0));renderCalc()});
+$('#date').addEventListener('input',e=>{S.date=e.target.value});
+$('#b1').addEventListener('input',e=>syncBudget(e.target.value,'#b1'));
+$('#b2').addEventListener('input',e=>syncBudget(e.target.value,'#b2'));
+$('#showall').addEventListener('change',e=>{S.all=e.target.checked;renderFlo()});
+$('#items').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){S.items[k]=e.target.checked?1:0;renderCalc()}});
+$('#flo').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const n=b.dataset.s;S.short.has(n)?S.short.delete(n):S.short.add(n);renderFlo()});
+$('#market2').innerHTML=$('#market').innerHTML;
+function setMarket(v){S.market=v;$('#market').value=v;$('#market2').value=v;S.sent=false;renderCalc();renderFlo()}
+['#market','#market2'].forEach(s=>$(s).addEventListener('change',e=>setMarket(e.target.value)));
+$('#market2').value=S.market;
+function shareText(){const{t,c,d,rec}=briefData();return ['TrueAisle · Floral plan','',d+' · '+MK[S.market].n,S.guests+' guests · budget '+fmt(S.budget)+' ('+t.lab+')','','Scope:'].concat(c.sel.length?c.sel.map(i=>'• '+i.n+' — '+fmt(i.c())).concat(['Est. total with delivery, setup & tax: '+fmt(c.need)]):['• Not chosen yet'],['','Shortlisted studios:'],rec.length?rec.map(f=>'• '+f.n+' — typically '+fmt(f.lo)+'–'+fmt(f.hi).slice(1)+', minimum '+fmt(f.min)):['• None yet']).join('\n')}
+async function shareCopy(){const txt=shareText(),b=$('#shareBtn'),box=$('#sbox');let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{box.hidden=false;box.value=txt;box.select();ok=document.execCommand('copy')}catch(e2){}}
+if(ok){box.hidden=true;b.textContent='Copied ✓'}else{box.hidden=false;box.value=txt;box.select();b.textContent='Select & copy below'}
+setTimeout(()=>{b.textContent='Copy shareable summary'},2500)}
+mark(1);renderCalc();renderFlo();
+</script>
+</body>
+</html>
